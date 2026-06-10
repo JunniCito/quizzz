@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Quiz Romántico 💖</title>
+    <meta name="description" content="Un quiz musical y personal creado con mucho amor para ti.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Fondo animado -->
+    <div class="background-animation"></div>
+
+    <!-- Partículas flotantes -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Canvas para confetti -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <main class="quiz-container glass-effect" id="quiz-container">
+
+        <!-- Botón de mute -->
+        <button id="btn-mute" class="btn-mute" title="Silenciar">🎵</button>
+
+        <!-- ══════════ PANTALLA INICIO ══════════ -->
+        <div id="pantalla-inicio" class="pantalla activa text-center">
+            <div class="inicio-emoji">💌</div>
+            <h1>Nuestro Quiz Especial</h1>
+            <p class="subtitle text-center mt-2" style="font-size: 0.95rem; line-height: 1.5; color: var(--text-muted);">
+                Adivina las canciones que me recuerdan a ti<br>
+                y demuestra cuánto me conoces.
+            </p>
+            <p class="info-rondas">🎵 11 Rondas &nbsp;·&nbsp; ⭐ Hasta 55 puntos</p>
+            <p class="nota-audio"></p>
+            <button id="btn-comenzar" class="btn-primary mt-6">Comenzar 🚀</button>
+        </div>
+
+        <!-- ══════════ PANTALLA JUEGO ══════════ -->
+        <div id="pantalla-juego" class="pantalla">
+
+            <!-- Header progreso -->
+            <div class="header-juego">
+                <span id="progreso-ronda" class="progreso-texto">Ronda 1 de 11</span>
+                <span id="score-display" class="score-badge">⭐ 0 pts</span>
+            </div>
+
+            <!-- Barra de progreso -->
+            <div class="progreso-barra-track">
+                <div id="barra-progreso" class="progreso-barra-fill"></div>
+            </div>
+
+            <!-- FASE 1: Canción -->
+            <div id="fase-cancion" class="fase activa">
+
+                <!-- Mini reproductor de YouTube -->
+                <div class="reproductor-card" id="reproductor-card">
+                    <div class="reproductor-fondo">
+                        <div class="onda" id="onda-anim">
+                            <span></span><span></span><span></span>
+                            <span></span><span></span><span></span>
+                            <span></span><span></span>
+                        </div>
+                    </div>
+                    <div class="reproductor-info">
+                        <p class="rep-etiqueta">🎧 Escucha el fragmento</p>
+                        <p id="player-hint" class="rep-hint">Presiona ▶ para escuchar</p>
+                    </div>
+                    <button id="btn-play-pause" class="btn-play-pause" onclick="togglePlayback()">
+                        ▶ Escuchar
+                    </button>
+                </div>
+
+                <div class="input-grupo">
+                    <label for="input-cancion">¿De qué canción se trata?</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="input-cancion" placeholder="Escribe el nombre aquí..." autocomplete="off">
+                        <span class="input-icon">🎤</span>
+                    </div>
+                    <p id="error-cancion" class="mensaje-error oculta">¡Casi! Sigue intentándolo 😉</p>
+                </div>
+
+                <div class="acciones-cancion">
+                    <button id="btn-pista" class="btn-pista">💡 Pedir pista (−1 pt)</button>
+                    <button id="btn-adivinar-cancion" class="btn-primary">Adivinar</button>
+                </div>
+
+                <p id="texto-pista" class="caja-pista oculta"></p>
+
+                <div id="exito-cancion" class="mensaje-exito oculta">
+                    <p>✨ ¡Acertaste! ✨</p>
+                    <p id="titulo-cancion-real" class="titulo-real"></p>
+                </div>
+            </div>
+
+            <!-- FASE 2: Pregunta Personal -->
+            <div id="fase-pregunta" class="fase oculta">
+                <div class="pregunta-header">
+                    <span class="pregunta-badge">💬 Sobre mí</span>
+                    <h2 id="texto-pregunta" class="titulo-pregunta"></h2>
+                </div>
+                <div class="opciones-grid" id="contenedor-opciones"></div>
+
+                <div id="resultado-pregunta" class="resultado-caja oculta">
+                    <h3 id="titulo-resultado"></h3>
+                    <p id="explicacion-resultado"></p>
+                    <button id="btn-siguiente-ronda" class="btn-siguiente mt-4">
+                        Siguiente Nivel ➡️
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══════════ PANTALLA FINAL ══════════ -->
+        <div id="pantalla-final" class="pantalla text-center">
+            <div class="final-emoji">🏆</div>
+            <h1>¡Lo lograste!</h1>
+            <div class="puntaje-caja">
+                <span class="puntaje-label">Tu puntaje</span>
+                <span id="puntaje-final" class="puntaje-numero">— / —</span>
+            </div>
+            <p id="mensaje-final" class="mensaje-amor"></p>
+            <div class="acciones-finales">
+                <button id="btn-ir-ruleta" class="btn-primary btn-gold mt-6 oculta">Reclamar mis Premios (Ruleta) 🎁✨</button>
+                <button id="btn-reintentar" class="btn-primary mt-6">Volver a jugar 🔄</button>
+            </div>
+        </div>
+
+        <!-- ══════════ PANTALLA RULETA ══════════ -->
+        <div id="pantalla-ruleta" class="pantalla text-center">
+            <div class="ruleta-emoji">🎁</div>
+            <h1>Ruleta de Premios Especial 💖</h1>
+            <p class="subtitle text-center mt-2" style="font-size: 0.95rem; line-height: 1.5; color: var(--text-muted);">
+                ¡Felicidades por superar los 20 puntos! Tienes <strong style="color: var(--primary);">2 intentos</strong> para girar la ruleta y descubrir tus regalos románticos.
+            </p>
+            
+            <!-- Contenedor Ruleta -->
+            <div class="ruleta-wrapper mt-6">
+                <div class="ruleta-pointer">💖</div>
+                <canvas id="canvas-ruleta" width="340" height="340"></canvas>
+            </div>
+
+            <!-- Acciones Ruleta -->
+            <div class="ruleta-acciones mt-6">
+                <button id="btn-girar" class="btn-primary btn-girar">¡Girar Ruleta! 🎯</button>
+                <div id="intentos-texto" class="intentos-badge mt-4">Intentos restantes: ⭐ 2 / 2</div>
+            </div>
+
+            <!-- Premios Ganados (Boleto/Cupón) -->
+            <div id="caja-premios-ganados" class="caja-premios mt-6 oculta">
+                <div class="cupon-borde-decorativo"></div>
+                <h3>🎫 Tus Cupones Ganados:</h3>
+                <ul id="lista-premios-ganados" class="lista-premios"></ul>
+                <p class="nota-cupones mt-4">¡Toma una captura de pantalla y muéstramela para canjearlos! 😘</p>
+                <button id="btn-final-reintentar" class="btn-siguiente mt-6">Volver a jugar 🔄</button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/main.js"></script>
+
+    <!-- Partículas flotantes -->
+    <script>
+        const container = document.getElementById('particles');
+        const emojis = ['💖','💕','✨','🌹','💌','⭐','💫'];
+        for (let i = 0; i < 18; i++) {
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            p.style.left             = Math.random() * 100 + 'vw';
+            p.style.animationDuration = (Math.random() * 14 + 8) + 's';
+            p.style.animationDelay   = (Math.random() * 10) + 's';
+            p.style.fontSize         = (Math.random() * 16 + 10) + 'px';
+            p.style.opacity          = Math.random() * 0.4 + 0.1;
+            container.appendChild(p);
+        }
+    </script>
+</body>
+</html>
